@@ -8,12 +8,3 @@ This repository contains two projects showcasing different aspects of web applic
 
 -Demonstrates strong skills in frontend development, component design, and state management.
 
-2.Sample App (Full Stack – Frontend + Backend + Database)
-
--A demonstration project showing a complete full-stack workflow.
-
--Includes frontend, backend, and database integration.
-
--Not deployed, but serves as a working example of end-to-end application flow.
-
--Useful for understanding how the frontend communicates with APIs and persists data.

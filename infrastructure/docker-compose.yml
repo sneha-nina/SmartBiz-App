@@ -1,0 +1,22 @@
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: smartbiz-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: smartbiz
+      POSTGRES_USER: smartbiz_user
+      POSTGRES_PASSWORD: smartbiz_local_dev_password
+    ports:
+     - "5433:5432"
+    volumes:
+      - smartbiz_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartbiz_user -d smartbiz"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  smartbiz_postgres_data:

@@ -1,0 +1,151 @@
+
+<section class="dashboard">
+
+    <!-- Dashboard heading -->
+    <div class="dashboard-header">
+      <div>
+        <h1>Welcome back, Admin</h1>
+        <p>Here's what's happening with your business today.</p>
+      </div>
+  
+      <div class="header-actions">
+        <span class="date-label">November 2026</span>
+        <button class="period-button" type="button">
+          This Month
+          <span>⌄</span>
+        </button>
+      </div>
+    </div>
+  
+    <!-- KPI cards -->
+    <div class="kpi-grid">
+      @for (kpi of kpis; track kpi.title) {
+        <article class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-title">{{ kpi.title }}</span>
+            <span [class]="'kpi-icon icon-' + kpi.color">
+                {{ kpi.icon }}
+            </span>
+          </div>
+  
+          <h2>{{ kpi.amount }}</h2>
+  
+          <div class="kpi-footer">
+            <span
+              class="kpi-change"
+              [class.negative]="!kpi.positive">
+              {{ kpi.change }}
+            </span>
+            <span class="kpi-description">{{ kpi.description }}</span>
+          </div>
+        </article>
+      }
+    </div>
+  
+    <!-- First chart row -->
+    <div class="dashboard-grid first-row">
+  
+      <article class="dashboard-card income-card">
+        <div class="card-header">
+          <div>
+            <h3>Income vs Expenses</h3>
+            <p>Monthly financial performance</p>
+          </div>
+          <button class="more-button" type="button" aria-label="More options">
+            ⋯
+          </button>
+        </div>
+  
+        <div #incomeExpenseChart class="chart-container"></div>
+      </article>
+  
+      <article class="dashboard-card cashflow-card">
+        <div class="card-header">
+          <div>
+            <h3>Cash Flow</h3>
+            <p>Monthly net cash movement</p>
+          </div>
+          <button class="more-button" type="button" aria-label="More options">
+            ⋯
+          </button>
+        </div>
+  
+        <div #cashFlowChart class="chart-container"></div>
+      </article>
+  
+    </div>
+  
+    <!-- Second chart and transaction row -->
+    <div class="dashboard-grid second-row">
+  
+      <article class="dashboard-card expense-card">
+        <div class="card-header">
+          <div>
+            <h3>Expense Breakdown</h3>
+            <p>Where your money is going</p>
+          </div>
+          <button class="more-button" type="button" aria-label="More options">
+            ⋯
+          </button>
+        </div>
+  
+        <div #expenseChart class="chart-container expense-chart"></div>
+      </article>
+  
+      <article class="dashboard-card transactions-card">
+        <div class="card-header">
+          <div>
+            <h3>Recent Transactions</h3>
+            <p>Your latest business activities</p>
+          </div>
+          <a routerLink="/accounting" class="view-all">View all</a>
+        </div>
+  
+        <div class="transaction-list">
+  
+          @for (transaction of transactions; track transaction.reference) {
+            <div class="transaction-item">
+  
+              <div class="transaction-info">
+                <div
+                  class="transaction-icon"
+                  [class.income-icon]="transaction.type === 'income'"
+                  [class.expense-icon]="transaction.type === 'expense'">
+                  {{ transaction.type === 'income' ? '↗' : '↙' }}
+                </div>
+  
+                <div class="transaction-details">
+                  <span class="transaction-name">
+                    {{ transaction.description }}
+                  </span>
+                  <span class="transaction-reference">
+                    {{ transaction.reference }} · {{ transaction.date }}
+                  </span>
+                </div>
+              </div>
+  
+              <div class="transaction-amount">
+                <span [class.income-amount]="transaction.type === 'income'"
+                      [class.expense-amount]="transaction.type === 'expense'">
+                  {{ transaction.type === 'income' ? '+' : '-' }}₹{{
+                    transaction.amount.toLocaleString('en-IN')
+                  }}
+                </span>
+  
+                <span
+                  class="transaction-status"
+                  [class.pending]="transaction.status === 'Pending'">
+                  {{ transaction.status }}
+                </span>
+              </div>
+  
+            </div>
+          }
+  
+        </div>
+      </article>
+  
+    </div>
+  
+  </section>
+  
